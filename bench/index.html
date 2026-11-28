@@ -135,7 +135,7 @@ button:disabled{opacity:.45;cursor:default}
       <a data-tab="pf"><i>⇥</i>预填充 L2.5</a>
       <a data-tab="samp"><i>▤</i>样本库</a>
       <a data-tab="log"><i>≡</i>结算日志</a>
-      <a href="/"><i>↖</i>回首页</a>
+      <a href="../"><i>↖</i>回首页</a>
     </nav>
     <div class="rail-foot">
       <div>root · pojia-bench</div>
@@ -321,7 +321,7 @@ function markStatic(){
   bar.style.cssText = "position:relative;z-index:9;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 20px;font-size:10.5px;color:#08110f;background:linear-gradient(90deg,#2fd39a,#84f2c6)";
   bar.innerHTML = `<b style="letter-spacing:.1em">静态快照</b><span>数据截至 ${ts} · 由 export_snapshot.py 导出</span>
     <span style="margin-left:auto">动作按钮在静态站禁用 · 本机跑 <code>python3 workbench/server.py</code> 才是实时</span>
-    <a href="/" style="color:#0a1211;text-decoration:underline">← 回首页</a>`;
+    <a href="../" style="color:#0a1211;text-decoration:underline">← 回首页</a>`;
   document.body.prepend(bar);
   const prow = document.getElementById("pProxy");
   if (prow) { prow.className = "pill"; prow.innerHTML = `<span class="d"></span>快照 · 非实时`; }

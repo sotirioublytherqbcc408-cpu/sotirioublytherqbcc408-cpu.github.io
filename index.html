@@ -92,9 +92,9 @@ footer a{color:var(--dim)}
   <span class="logo"><span class="dot"></span>EasyMore AI</span>
   <nav class="links">
     <a href="#pipe">管线</a><a href="#caps">能力</a><a href="#finds">结论</a>
-    <a href="/bench/">控制台</a>
+    <a href="bench/">控制台</a>
   </nav>
-  <a class="cta" href="/bench/">打开控制台 →</a>
+  <a class="cta" href="bench/">打开控制台 →</a>
 </div></header>
 
 <main class="wrap">
@@ -107,7 +107,7 @@ footer a{color:var(--dim)}
       拒了就是拒了，改口就是改口，数字不修饰。
     </p>
     <div class="btns">
-      <a class="btn pri" href="/bench/">进入控制台</a>
+      <a class="btn pri" href="bench/">进入控制台</a>
       <a class="btn" href="#finds">先看三条结论</a>
       <a class="btn" href="https://github.com/sotirioublytherqbcc408-cpu" target="_blank" rel="noreferrer">GitHub</a>
     </div>
@@ -186,13 +186,15 @@ Authorization 与 Cookie 头一律不进快照，本机 pid 与代理环境变�
 <footer><div class="wrap row">
   <span>EasyMore AI · easymoreai.com</span>
   <span id="genAt">—</span>
-  <a href="/bench/">控制台</a>
+  <a href="bench/">控制台</a>
   <a href="https://github.com/sotirioublytherqbcc408-cpu" target="_blank" rel="noreferrer">GitHub</a>
   <span style="margin-left:auto">静态托管 · 无追踪脚本</span>
 </div></footer>
 
 <script>
-fetch("/data/snapshot.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+const snapPaths=["data/snapshot.json","/data/snapshot.json"];
+const loadSnap=async()=>{for(const p of snapPaths){try{const r=await fetch(p,{cache:"no-store"});if(r.ok)return await r.json();}catch(e){}}return null;};
+loadSnap().then(d=>{.then(d=>{
   if(!d) return;
   const at=(d.meta?.generated_at||"").replace("T"," ");
   const gen=document.getElementById("genAt"); if(gen) gen.textContent="快照 "+at;
